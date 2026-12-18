@@ -49,8 +49,8 @@ func TestParseDetailBoundaries(t *testing.T) {
 		{"nil", nil, ""},
 		{"other", errors.New("unrelated"), ""},
 		{"nil pointer", missing, ""},
-		{"value", parse, "line 3, column 7"},
-		{"wrapped pointer", fmt.Errorf("decode: %w", &keyed), "line 3, column 7, last key \"a\\\"b\""},
+		{"wrapped value", fmt.Errorf("decode: %w", parse), "line 3, column 7"},
+		{"pointer", &keyed, "line 3, column 7, last key \"a\\\"b\""},
 	} {
 		if got := parseDetail(tc.err); got != tc.want {
 			t.Errorf("%s: got %q, want %q", tc.name, got, tc.want)
